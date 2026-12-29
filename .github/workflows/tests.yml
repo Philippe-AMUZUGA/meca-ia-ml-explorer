@@ -29,6 +29,10 @@ jobs:
       - name: Charte (tirets et traits d'union doublés)
         run: python tests/outils/verifier_tirets.py .
       - name: Tests (hors mesures longues)
+        # Même noyau de calcul et un seul fil sur toutes les machines : le rejeu compare des résultats exacts
+        env:
+          OPENBLAS_CORETYPE: Haswell
+          OMP_NUM_THREADS: "1"
         shell: bash
         run: |
           python -m pytest -q -rfE > "$RUNNER_TEMP/pytest.log" 2>&1 && code=0 || code=$?

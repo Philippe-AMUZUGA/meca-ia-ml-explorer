@@ -83,8 +83,9 @@ def test_le_projet_exporte_d_exemple_se_rejoue_a_l_identique(capsys):
             "-v",
         ]
     )
-    assert code == 0
-    assert "reproduit les scores attendus" in capsys.readouterr().out
+    sortie = capsys.readouterr().out
+    assert code == 0, sortie[-1500:]
+    assert "reproduit les scores attendus" in sortie
 
 
 def test_ressources_trouvent_les_exemples_et_les_icones():
